@@ -1133,7 +1133,7 @@ const priv=()=>['lock','auth','list','conv','settings'].some(id=>$(id).classList
 const guard=()=>{if(Date.now()<hold)return;if(priv())leave()};
 window.addEventListener('blur',guard);
 window.addEventListener('pagehide',()=>{if(priv())leave()});
-window.addEventListener('focus',()=>quiet(1500));
+window.addEventListener('focus',()=>{if(Date.now()<hold)quiet(1500)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)guard()});
 /* ستار الخصوصية: يغطي الشاشة فورًا عند الخروج (يمنع ظهور المحادثة في التطبيقات الأخيرة) */
 const RT=document.documentElement,veil=()=>{if(priv())RT.classList.add('vl')},unveil=()=>RT.classList.remove('vl');
@@ -1144,6 +1144,13 @@ window.addEventListener('focus',unveil);window.addEventListener('pageshow',unvei
 const sneak=()=>{if(Date.now()<hold||!priv())return;leave();unveil()};
 setInterval(()=>{if(priv()&&!document.hasFocus())sneak()},200);
 document.addEventListener('freeze',sneak);
+/* شبكة أمان: لو المتصفح ما شغّل الحدث وقت الخروج، نتحقق عند الرجوع للتطبيق */
+let hidAt=0,hidLegit=true;
+const onHide=()=>{if(!hidAt){hidAt=Date.now();hidLegit=Date.now()<hold}};
+const onBack=()=>{const was=hidAt;hidAt=0;if(was&&!hidLegit&&priv()){leave();unveil()}};
+window.addEventListener('blur',onHide);window.addEventListener('pagehide',onHide);
+document.addEventListener('visibilitychange',()=>{document.hidden?onHide():onBack()});
+window.addEventListener('focus',onBack);window.addEventListener('pageshow',onBack);document.addEventListener('resume',onBack);
 let tY=null;
 document.addEventListener('touchstart',e=>{tY=(priv()&&e.touches[0]&&e.touches[0].clientY<20)?e.touches[0].clientY:null},{passive:true});
 document.addEventListener('touchmove',e=>{if(tY!==null&&e.touches[0]&&e.touches[0].clientY-tY>40){tY=null;sneak()}},{passive:true});
