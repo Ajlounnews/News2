@@ -807,23 +807,41 @@ $('del').onclick=async()=>{
 
 
 /* ---------- مكالمات صوت وفيديو (WebRTC) ---------- */
-const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]};
+/* خادم TURN: الحساب العام القديم (openrelayproject) توقف. ضع هنا رابط بيانات TURN من حسابك المجاني في metered.ca، مثال:
+   https://اسم_تطبيقك.metered.live/api/v1/turn/credentials?apiKey=مفتاحك   (أو خزّنه: localStorage turn_api) */
+const TURN_API='';
+const STUN=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302','stun:stun3.l.google.com:19302','stun:stun4.l.google.com:19302','stun:stun.cloudflare.com:3478','stun:global.stun.twilio.com:3478']}];
+let ICE={iceServers:STUN},iceAt=0,connT=null;
+async function loadIce(){
+  let api=TURN_API;try{api=api||ls.get('turn_api')||''}catch(e){}
+  if(!api||Date.now()-iceAt<3000000)return;
+  try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),4000);const r=await fetch(api,{signal:ac.signal});clearTimeout(t);const l=await r.json();
+    if(Array.isArray(l)&&l.length){ICE={iceServers:[...STUN,...l]};iceAt=Date.now()}}catch(e){}
+}
+const gathered=(p,ms=2500)=>new Promise(res=>{
+  if(p.iceGatheringState==='complete')return res();
+  const t=setTimeout(fin,ms),ck=()=>{if(p.iceGatheringState==='complete')fin()};
+  function fin(){clearTimeout(t);p.removeEventListener('icegatheringstatechange',ck);res()}
+  p.addEventListener('icegatheringstatechange',ck);
+});
+const armConn=()=>{clearTimeout(connT);connT=setTimeout(()=>{if(pc&&pc.connectionState!=='connected'){cerr('تعذّر إتمام الاتصال. جرّب أن يكون الطرفان على نفس الشبكة، أو بدّل بين الواي فاي وبيانات الجوال');endCall(true)}},25000)};
+loadIce();
 let pc=null,ls_=null,cid_=null,cts=0,cvid=false,nIce=0,ringT=null,fm='user',vtr=null,rs=null,rvLive=false,ctm=null,t0=0,sharing=false,shCam=false,fsx=null;
 const cref=()=>doc(db,'chats',cur.cid);
 const cwrite=o=>setDoc(cref(),{members:[me.uid,cur.p.id],call:o},{merge:true});
 function cui(st,ring){$('cst').textContent=st;$('cname').textContent=cur?cur.p.name:'';if(cur)avSet($('cav2'),cur.p.photo,cur.p.name);$('call').hidden=false;$('cacc').hidden=!ring;$('cmu').hidden=ring;$('ccm').hidden=ring;$('cflip').hidden=ring||!cvid;$('cmin').hidden=ring;$('cwv').hidden=ring;$('cshr').hidden=ring||!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia);$('rv').classList.toggle('aud',!cvid&&!rvLive);$('lv').hidden=!cvid||ring}
 async function media(video){quiet(60000);try{return await navigator.mediaDevices.getUserMedia({audio:true,video:video?{facingMode:'user'}:false})}finally{quiet(1500)}}
 function mkpc(init){
-  pc=new RTCPeerConnection(ICE);nIce=0;
+  pc=new RTCPeerConnection({...ICE,iceCandidatePoolSize:2});nIce=0;
   ls_.getTracks().forEach(t=>pc.addTrack(t,ls_));$('lv').srcObject=ls_;$('lv').style.transform=fm==='user'?'scaleX(-1)':'';if(init&&!ls_.getVideoTracks().length)vtr=pc.addTransceiver('video',{direction:'sendrecv'});
   pc.ontrack=e=>{if(!rs)rs=new MediaStream();rs.addTrack(e.track);$('rv').srcObject=rs;$('rv').play().catch(()=>{});if(e.track.kind==='video'){e.track.onunmute=()=>rvOn(true);e.track.onmute=()=>rvOn(false)}};$('rv').onresize=()=>{if($('rv').videoWidth)rvOn(true)};
   const c=cur;
-  pc.onicecandidate=e=>{if(e.candidate&&c&&cur===c)setDoc(cref(),{call:{ice:{[me.uid]:arrayUnion(JSON.stringify(e.candidate))}}},{merge:true}).catch(()=>{})};
-  pc.onconnectionstatechange=()=>{if(!pc)return;const s=pc.connectionState;if(s==='connected'){cui('متصل',false);t0=t0||Date.now();clearInterval(ctm);ctm=setInterval(ctk,1000);ctk()}else if(s==='failed'||s==='closed')endCall(true)};
+  pc.onicecandidate=e=>{if(e.candidate&&c&&cur===c&&pc&&pc._sig)setDoc(cref(),{call:{ice:{[me.uid]:arrayUnion(JSON.stringify(e.candidate))}}},{merge:true}).catch(()=>{})};
+  pc.onconnectionstatechange=()=>{if(!pc)return;const s=pc.connectionState;if(s==='connected'){clearTimeout(connT);cui('متصل',false);t0=t0||Date.now();clearInterval(ctm);ctm=setInterval(ctk,1000);ctk()}else if(s==='failed'||s==='closed')endCall(true)};
 }
 function endLocal(){
   fsClean();
-  clearTimeout(ringT);if(pc){try{pc.close()}catch(e){}pc=null}
+  clearTimeout(ringT);clearTimeout(connT);if(pc){try{pc.close()}catch(e){}pc=null}
   if(ls_){ls_.getTracks().forEach(t=>t.stop());ls_=null}
   $('rv').srcObject=null;$('lv').srcObject=null;$('call').hidden=true;cts=0;nIce=0;clearInterval(ctm);t0=0;vtr=null;rs=null;rvLive=false;sharing=false;fm='user';const cl=$('call');cl.classList.remove('mini','hasv');['left','top','right','bottom'].forEach(k=>cl.style[k]='');$('lv').removeAttribute('style');$('lv').hidden=true;
 }
@@ -836,21 +854,21 @@ async function startCall(video){
   if(!cur||pc||cur.meta.blockedBy)return;
   if(!navigator.mediaDevices){cerr('المكالمات غير مدعومة في هذا المتصفح');return}
   try{ls_=await media(video)}catch(e){cerr('تعذّر الوصول للمايك/الكاميرا');return}
-  cvid=video;cts=Date.now();mkpc(true);cui('جارٍ الاتصال…',false);
+  cvid=video;cts=Date.now();await loadIce();mkpc(true);cui('جارٍ الاتصال…',false);
   try{
-    await pc.setLocalDescription(await pc.createOffer());
-    await cwrite({from:me.uid,kind:video?'video':'audio',state:'ringing',ts:cts,offer:{type:pc.localDescription.type,sdp:pc.localDescription.sdp},answer:null,ice:{[me.uid]:[],[cur.p.id]:[]}});
+    const my=pc;await pc.setLocalDescription(await pc.createOffer());await gathered(pc);if(pc!==my)return;
+    await cwrite({from:me.uid,kind:video?'video':'audio',state:'ringing',ts:cts,offer:{type:pc.localDescription.type,sdp:pc.localDescription.sdp},answer:null,ice:{[me.uid]:[],[cur.p.id]:[]}});pc._sig=true;
     ringT=setTimeout(()=>{if(pc&&pc.connectionState!=='connected')endCall(true)},45000);
   }catch(e){endCall(false);cerr('تعذّر بدء المكالمة')}
 }
 async function acceptCall(c){
   try{ls_=await media(c.kind==='video')}catch(e){cerr('تعذّر الوصول للمايك/الكاميرا');declineCall();return}
-  cvid=c.kind==='video';cts=c.ts;mkpc();cui('جارٍ الاتصال…',false);
+  cvid=c.kind==='video';cts=c.ts;await loadIce();mkpc();cui('جارٍ الاتصال…',false);armConn();
   try{
-    await pc.setRemoteDescription(c.offer);
+    const my=pc;await pc.setRemoteDescription(c.offer);
     if(!ls_.getVideoTracks().length){const x=pc.getTransceivers().find(t=>t.receiver.track.kind==='video');if(x){x.direction='sendrecv';vtr=x}}
-    await pc.setLocalDescription(await pc.createAnswer());
-    await cwrite({state:'active',answer:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}});
+    await pc.setLocalDescription(await pc.createAnswer());await gathered(pc);if(pc!==my)return;
+    await cwrite({state:'active',answer:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}});pc._sig=true;
   }catch(e){endCall(true);cerr('تعذّر الرد على المكالمة')}
 }
 function declineCall(){if(cur)cwrite({state:'ended'}).catch(()=>{});endLocal();leave();location.replace(EXT)}
@@ -864,7 +882,7 @@ async function handleCall(c){
     return;
   }
   if(!pc)return;
-  if(mineCall&&c.answer&&!pc.remoteDescription){try{await pc.setRemoteDescription(c.answer)}catch(e){return}}
+  if(mineCall&&c.answer&&!pc.remoteDescription){try{await pc.setRemoteDescription(c.answer);armConn()}catch(e){return}}
   const other=cur.p.id,list=(c.ice&&c.ice[other])||[];
   if(pc.remoteDescription){while(nIce<list.length){try{await pc.addIceCandidate(JSON.parse(list[nIce]))}catch(e){}nIce++}}
 }
