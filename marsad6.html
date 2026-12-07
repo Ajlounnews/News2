@@ -205,6 +205,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut,deleteUser,EmailAuthProvider,reauthenticateWithCredential} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getStorage,ref as sref,uploadBytes,getBlob,deleteObject} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js';
 import {getFirestore,doc,setDoc,updateDoc,arrayUnion,deleteField,getDoc,getDocs,addDoc,deleteDoc,collection,query,where,orderBy,limit,onSnapshot,writeBatch} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 /* ====== إعدادات Firebase (مشروع News) ====== */
@@ -219,7 +220,7 @@ const askP=m=>{quiet(600000);const r=window.prompt.call(window,m);quiet(1500);re
 const show=id=>{document.querySelectorAll('video').forEach(v=>{try{v.pause()}catch(e){}});document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id))};
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let app,auth,db,me=null,K=null,unL=null,unC=null,unM=null,unP=null,hb=null,cur=null,decoy=false,tick=null;
-try{app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app)}catch(e){}
+var stg;try{app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);stg=getStorage(app)}catch(e){}
 try{window.Capacitor?.Plugins?.PrivacyScreen?.enable()}catch(e){}
 
 /* ---------- الأخبار الحقيقية ---------- */
@@ -410,7 +411,9 @@ let st;$('q').oninput=()=>{clearTimeout(st);const v=$('q').value.trim().toLowerC
 
 /* ---------- المحادثة ---------- */
 const hhmm=ts=>new Date(ts).toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'});
-const CH=512*1024,MAXV=10*1024*1024,mediaCache=new Map();
+const CH=512*1024,MAXV=10*1024*1024,CHB=8*1024*1024,MAXBIG=10*1024*1024*1024,mediaCache=new Map();
+const ivOf=(fiv,j)=>{const v=new Uint8Array(fiv),d=new DataView(v.buffer);d.setUint32(8,(d.getUint32(8)^j)>>>0);return v};
+const limOf=t=>t.startsWith('video/')?MAXBIG:MAXV,limTx=(f,t)=>'الملف كبير ('+(f.size/1048576).toFixed(1)+' ميغابايت). الحد '+(limOf(t)/1048576)+' ميغابايت.';
 const prog=t=>{$('prog').textContent=t},cerr=t=>{$('cerr').textContent=t};
 function b64big(u8){let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)}
 const concat=arrs=>{const n=arrs.reduce((a,b)=>a+b.length,0),o=new Uint8Array(n);let p=0;for(const a of arrs){o.set(a,p);p+=a.length}return o};
@@ -486,6 +489,8 @@ function mediaBox(id,m,th){
 async function getMedia(id,m){
   if(mediaCache.has(id))return mediaCache.get(id);
   const cid=cur.cid,key=cur.key;
+  if(m.sg){const bl=[];for(let j=0;j<m.n;j++){const ct=await(await getBlob(sref(stg,'chats/'+cid+'/'+id+'/'+j))).arrayBuffer();bl.push(await crypto.subtle.decrypt({name:'AES-GCM',iv:ivOf(unb(m.fiv),j)},key,ct))}
+    const u=URL.createObjectURL(new Blob(bl,{type:m.mime}));mediaCache.set(id,u);return u}
   const parts=await Promise.all([...Array(m.n).keys()].map(i=>getDoc(doc(db,'chats',cid,'f',id+'_'+i))));
   const ct=concat(parts.map(x=>unb(x.data().d)));
   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb(m.fiv)},key,ct);
@@ -552,7 +557,8 @@ function build(it,so){
 }
 async function delMsg(id,m){
   await deleteDoc(doc(db,'chats',cur.cid,'m',id));
-  if(m.n)for(let i=0;i<m.n;i++)deleteDoc(doc(db,'chats',cur.cid,'f',id+'_'+i)).catch(()=>{});
+  if(m.sg)for(let i=0;i<m.n;i++)deleteObject(sref(stg,'chats/'+cur.cid+'/'+id+'/'+i)).catch(()=>{});
+  else if(m.n)for(let i=0;i<m.n;i++)deleteDoc(doc(db,'chats',cur.cid,'f',id+'_'+i)).catch(()=>{});
 }
 function draw(first){
   if(!cur)return;const box=$('msgs');const now=Date.now(),clr=+ls.get('clr_'+cur.cid)||0;
@@ -656,7 +662,7 @@ async function sendMedia(f){
   if(!cur||cur.meta.blockedBy)return;
   const ft=fType(f),isV=ft.startsWith('video/'),isI=ft.startsWith('image/'),isA=ft.startsWith('audio/');
   if(!isV&&!isI&&!isA)return cerr('المدعوم: صور وفيديوهات وملفات صوت');
-  if((isV||isA)&&f.size>MAXV)return cerr('الملف كبير ('+(f.size/1048576).toFixed(1)+' ميغابايت). الحد '+(MAXV/1048576)+' ميغابايت.');
+  if((isV||isA)&&f.size>limOf(ft))return cerr(limTx(f,ft));
   cerr('');prog('جارٍ التحضير…');
   const c=cur;
   try{
@@ -664,7 +670,8 @@ async function sendMedia(f){
     let blob=f,th=null,w=320,h=180,mime=f.type;
     if(isI){const r=await prepImage(f);blob=r.full;th=r.th;w=r.w;h=r.h;mime='image/jpeg'}
     else{const r=await prepVideo(f);th=r.th;w=r.w;h=r.h}
-    await uploadSend(c,blob,mime,isV?'vid':'img',{th,w,h});
+    if(isV&&f.size>MAXV)await uploadBig(c,f,ft,{th,w,h});
+    else await uploadSend(c,blob,mime,isV?'vid':'img',{th,w,h});
     prog('');
   }catch(e){prog('');cerr('تعذّر إرسال الملف. تأكد من الاتصال ومن نشر Rules الجديدة.')}
 }
@@ -683,6 +690,22 @@ async function uploadSend(c,blob,mime,kind,x){
   const aud=kind==='aud',cap=aud?'':$('txt').value.trim();if(!aud)$('txt').value='';
   const ttl=+ls.get('ttl')||0,te=x.th?await encT(c.key,x.th):null,re=rto?rto.id:null;
   await setDoc(mref,{from:me.uid,ts,kind,mime,n,fiv:b64(fiv),...(aud?{dur:Math.round(x.dur)}:{w:x.w,h:x.h}),...(te?{th:te.ct,thiv:te.iv}:{}),...(re?{re}:{}),...(ttl?{exp:ts+ttl*1000}:{}),...await encT(c.key,cap)});
+  if(re&&rto&&rto.id===re)clearReply();
+}
+
+/* ---------- فيديو كبير: Firebase Storage، مشفّر على دفعات 8MB ---------- */
+async function uploadBig(c,f,mime,x){
+  const fiv=crypto.getRandomValues(new Uint8Array(12)),n=Math.ceil(f.size/CHB),ts=Date.now();
+  const mref=doc(collection(db,'chats',c.cid,'m'));
+  await setDoc(doc(db,'chats',c.cid),{members:[me.uid,c.p.id],ts,lastFrom:me.uid,seen:{[me.uid]:ts},typing:{[me.uid]:0}},{merge:true});
+  for(let j=0;j<n;j++){
+    const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:ivOf(fiv,j)},c.key,await f.slice(j*CHB,(j+1)*CHB).arrayBuffer()));
+    for(let t=0;;t++){try{await uploadBytes(sref(stg,'chats/'+c.cid+'/'+mref.id+'/'+j),ct,{contentType:'application/octet-stream'});break}catch(e){if(t>=3)throw e;await new Promise(r=>setTimeout(r,1500*(t+1)))}}
+    prog('جارٍ رفع الفيديو '+Math.round((j+1)/n*100)+'% ('+Math.round(Math.min((j+1)*CHB,f.size)/1048576)+' / '+Math.round(f.size/1048576)+' MB)');
+  }
+  const cap=$('txt').value.trim();$('txt').value='';
+  const ttl=+ls.get('ttl')||0,te=x.th?await encT(c.key,x.th):null,re=rto?rto.id:null;
+  await setDoc(mref,{from:me.uid,ts,kind:'vid',mime,n,sg:1,fiv:b64(fiv),w:x.w,h:x.h,...(te?{th:te.ct,thiv:te.iv}:{}),...(re?{re}:{}),...(ttl?{exp:ts+ttl*1000}:{}),...await encT(c.key,cap)});
   if(re&&rto&&rto.id===re)clearReply();
 }
 
@@ -756,8 +779,8 @@ let pend=null,pU=null;
 function setPend(f){
   const fs=(Array.isArray(f)?f:[f]).filter(x=>{const t=fType(x);return t.startsWith('video/')||t.startsWith('image/')||t.startsWith('audio/')});
   if(!fs.length)return cerr('المدعوم: صور وفيديوهات وملفات صوت');
-  const big=fs.find(x=>!fType(x).startsWith('image/')&&x.size>MAXV);
-  if(big)return cerr('الملف كبير ('+(big.size/1048576).toFixed(1)+' ميغابايت). الحد '+(MAXV/1048576)+' ميغابايت.');
+  const big=fs.find(x=>{const t=fType(x);return !t.startsWith('image/')&&x.size>limOf(t)});
+  if(big)return cerr(limTx(big,fType(big)));
   cerr('');clearPend();pend={fs};const im=$('pth'),f0=fs[0],t0_=fType(f0),tot=fs.reduce((n,x)=>n+x.size,0);
   if(t0_.startsWith('image/')){pU=URL.createObjectURL(f0);im.src=pU;im.hidden=false}else im.hidden=true;
   $('ptx').textContent=fs.length>1?'📎 '+fs.length+' ملفات · '+(tot/1048576).toFixed(1)+' MB':(t0_.startsWith('video/')?'🎥 ':t0_.startsWith('audio/')?'🎵 ':'📷 ')+(f0.name||'').slice(0,30)+' · '+(f0.size/1048576).toFixed(1)+' MB';
