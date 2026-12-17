@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-<title>مرصد</title>
+<title>الطقس</title>
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--ink:#15191e;--mute:#6a7079;--line:#dcdee2;--acc:#82693b;--cbg:#15131f;--cp:#1d1a2b;--cl:#2c2840;--cink:#efeaf5;--cm:#9a93b3;--gold:#e0b97e;--gi:#2a1d08;--them:#27233a;--err:#ef6a6a;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1215;--card:#161a1e;--ink:#ebe8e1;--mute:#8d939b;--line:#262b31;--acc:#c2a878}}
@@ -106,14 +106,45 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 #vl{position:absolute;inset:auto 0 0 0;max-height:65%;overflow:auto;background:var(--cp);color:var(--cink);border-radius:18px 18px 0 0;padding:12px;display:flex;flex-direction:column;gap:4px}
 #vl[hidden]{display:none!important}.vr{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;width:100%;background:none;color:inherit;text-align:start}
 .vr .av{width:40px;height:40px;flex:none}#svs{cursor:pointer}
+/* ===== واجهة الأخبار ===== */
+.top{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 20px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font-family:Amiri,"Noto Naskh Arabic","Traditional Arabic","Geeza Pro","Times New Roman",serif;font-weight:700;font-size:38px;line-height:1.2;color:var(--ink);user-select:none;-webkit-user-select:none}
+.tr{display:flex;justify-content:center}.date{color:var(--mute);font-size:12px}
+.top::after{content:"";width:44px;height:1px;background:var(--acc);margin-top:6px}
+#refresh{position:absolute;top:16px;inset-inline-start:14px;width:34px;height:34px;font-size:17px;color:var(--mute);display:grid;place-items:center;border-radius:50%}#refresh:active{background:var(--line)}
+.tabs{display:flex;gap:26px;overflow-x:auto;padding:0 20px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab:first-child{margin-inline-start:auto}.tab:last-child{margin-inline-end:auto}
+.tab{white-space:nowrap;padding:12px 0 11px;color:var(--mute);font-size:14px;border-bottom:1px solid transparent;margin-bottom:-1px}.tab.on{color:var(--ink);border-color:var(--acc)}
+.feed{flex:1;overflow-y:auto;width:100%;max-width:720px;margin-inline:auto;padding:22px 20px 40px}
+.nnote{color:var(--mute);font-size:12px;text-align:center;padding:0 4px 16px}
+.nart{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.nart:active{opacity:.7}
+.nart .nb{flex:1;min-width:0}.nart img{width:84px;height:106px;object-fit:cover;border-radius:2px;flex:none;background:var(--line);filter:saturate(.85)}
+.nart small,.meta{display:block;color:var(--acc);font-size:12px;font-weight:600;margin-bottom:4px}
+.nart h3{font-family:Amiri,"Noto Naskh Arabic","Traditional Arabic","Geeza Pro","Times New Roman",serif;font-size:19px;line-height:1.65;font-weight:700;margin:0}
+.nart p{color:var(--mute);font-size:13px;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nart.hero{flex-direction:column;gap:14px;padding:0 0 24px}
+.nart.hero img{width:100%;height:230px;border-radius:2px}
+.nart.hero h3{font-size:27px;line-height:1.6}
+.skel{height:84px;margin:20px 0;border-radius:2px;background:linear-gradient(90deg,var(--line),var(--card),var(--line));background-size:200% 100%;animation:sk 1.2s infinite linear}
+@keyframes sk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+.bk{color:var(--acc);padding:6px 4px;font-size:14px;font-weight:600}
+#art .top{flex-direction:row;justify-content:flex-start;padding:14px 18px;gap:0}#art .top::after{display:none}
+#art .feed{max-width:640px;padding:18px 22px 44px}
+.aimg{width:100%;max-height:260px;object-fit:cover;border-radius:2px;margin-bottom:22px;filter:saturate(.85)}
+#art h1{font-family:Amiri,"Noto Naskh Arabic","Traditional Arabic","Geeza Pro","Times New Roman",serif;font-size:31px;line-height:1.6;font-weight:700;margin:6px 0 18px}
+#art h1::after{content:"";display:block;width:44px;height:1px;background:var(--acc);margin-top:16px}
+#art p{font-family:Amiri,"Noto Naskh Arabic","Traditional Arabic","Geeza Pro","Times New Roman",serif;color:var(--ink);font-size:19px;line-height:2.1;margin-bottom:28px}
+.rd{display:block;width:100%;background:transparent;color:var(--acc);padding:14px;border:1px solid var(--acc);border-radius:2px;font-size:15px;font-weight:600}.rd:active{background:var(--acc);color:var(--bg)}.rd[hidden]{display:none}
 /* ===== واجهة الطقس ===== */
-#news{--s1:#0a4fa8;--s2:#3f97dd;--s3:#a8d8f5;--sun:#ffc94a;background:linear-gradient(180deg,var(--s1),var(--s2) 60%,var(--s3));color:#fff;overflow-y:auto;overflow-x:hidden}
-#news[data-sky=night]{--s1:#050818;--s2:#18204d;--s3:#44407a}#news[data-sky=cloud]{--s1:#2c3a50;--s2:#566a85;--s3:#8d9db0}#news[data-sky=rain]{--s1:#0e1b2e;--s2:#27425f;--s3:#4a6580}
+#f-wx{--s1:#0a4fa8;--s2:#3f97dd;--s3:#a8d8f5;--sun:#ffc94a;background:linear-gradient(180deg,var(--s1),var(--s2) 60%,var(--s3));color:#fff;overflow-y:auto;overflow-x:hidden}
+#f-wx[data-sky=night]{--s1:#050818;--s2:#18204d;--s3:#44407a}#f-wx[data-sky=cloud]{--s1:#2c3a50;--s2:#566a85;--s3:#8d9db0}#f-wx[data-sky=rain]{--s1:#0e1b2e;--s2:#27425f;--s3:#4a6580}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .wx{position:relative;width:100%;max-width:560px;margin-inline:auto;padding:14px 14px 36px;display:flex;flex-direction:column;gap:14px}
 .wh{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.logo{font-family:Amiri,serif;font-weight:700;font-size:32px;line-height:1.2;user-select:none;-webkit-user-select:none}
-.date{font-size:13px;opacity:.85}
+.wlogo{font-family:Amiri,serif;font-weight:700;font-size:32px;line-height:1.2;user-select:none;-webkit-user-select:none}
+.wdate{font-size:13px;opacity:.85}
 .ib{width:42px;height:42px;border-radius:50%;background:#ffffff24;border:1px solid #ffffff30;color:#fff;font-size:17px;flex:none}
 #wsf{display:flex;gap:8px}#wq{flex:1;min-width:0;padding:11px 18px;border-radius:99px;border:1px solid #ffffff30;background:#0000002e;color:#fff}#wq::placeholder{color:#ffffffbd}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:none}.chips button{white-space:nowrap;padding:5px 15px;border-radius:99px;background:#ffffff1f;color:#fff;font-size:14px}.chips button.on{background:#fff;color:#10294a;font-weight:700}
@@ -128,6 +159,10 @@ details p{font-size:13px;opacity:.85;padding-bottom:10px;text-align:center}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid .gl{text-align:center}.grid small{display:block;font-size:12px;opacity:.8}.grid b{font-size:22px;display:block}.grid svg{width:100%;max-width:120px;height:74px;fill:none;stroke-linecap:round}.grid .wide{grid-column:1/-1}.wide svg{max-width:320px;height:120px}
 .wn{text-align:center;font-size:12px;opacity:.85;min-height:18px}
 
+#f-news,#f-wx,#f-din{height:100%;width:100%}#f-news,#f-din{display:flex;flex-direction:column;min-height:0}#f-news[hidden],#f-wx[hidden],#f-din[hidden]{display:none}
+#f-din{background:#0d3b34;color:#f4ecd8}.dh{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-bottom:1px solid #d9b86a55}.dlogo{font-family:Amiri,serif;font-size:36px;color:#d9b86a;user-select:none;-webkit-user-select:none}
+.db{flex:1;overflow-y:auto;padding:16px;width:100%;max-width:640px;margin-inline:auto}.dc{display:block;width:100%;background:#ffffff0f;border:1px solid #d9b86a40;border-radius:18px;padding:16px;margin-bottom:12px;text-align:center;font-family:Amiri,serif;font-size:22px;line-height:2.1;color:inherit}.dc small{display:block;font-size:13px;color:#d9b86a}
+.tsb{display:block;margin:24px auto;width:220px;height:220px;border-radius:50%;border:8px solid #d9b86a;font-size:64px;color:inherit}
 #cbtns{gap:8px}#cbtns button{min-width:46px;height:46px;padding:0 8px}
 #cinfo{display:flex;flex-direction:column;align-items:center}#cav2{width:124px;height:124px;font-size:48px;margin-bottom:16px;box-shadow:0 0 0 6px #ffffff14}#cinfo h2{font-size:26px}#cst{font-variant-numeric:tabular-nums}
 #call.hasv #cav2{display:none}#call.hasv #cinfo{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));inset-inline:0}
@@ -155,8 +190,8 @@ details p{font-size:13px;opacity:.85;padding-bottom:10px;text-align:center}
 </style>
 </head>
 <body>
-<main id="news" class="view on"><canvas id="fx" aria-hidden="true"></canvas><div class="wx">
-<div class="wh"><button type="button" class="ib" id="geo" aria-label="موقعي">📍</button><div style="text-align:center"><div class="logo" id="logo">مرصد</div><span class="date" id="date"></span></div><button type="button" class="ib" id="refresh" aria-label="تحديث">↻</button></div>
+<main id="news" class="view on"><div id="f-news" hidden><div class="top"><div class="logo" id="logo">مرصد</div><div class="tr"><span class="date" id="date"></span><button id="refresh" aria-label="تحديث">↻</button></div></div><div class="tabs" id="tabs"></div><div class="feed" id="feed"></div></div><div id="f-wx"><canvas id="fx" aria-hidden="true"></canvas><div class="wx">
+<div class="wh"><button type="button" class="ib" id="geo" aria-label="موقعي">📍</button><div style="text-align:center"><div class="wlogo" id="wlogo">مرصد</div><span class="wdate" id="wdate"></span></div><button type="button" class="ib" id="wref" aria-label="تحديث">↻</button></div>
 <form id="wsf"><input id="wq" placeholder="ابحث عن مدينة" autocomplete="off"><button class="ib" aria-label="بحث">🔍</button></form>
 <div class="chips" id="chips"></div>
 <div class="now"><h1 id="wcity"></h1><div id="wic"></div><div class="tp" id="wt">--°</div><p id="wd"></p><p id="whl"></p><span class="tip" id="tip"></span></div>
@@ -165,7 +200,11 @@ details p{font-size:13px;opacity:.85;padding-bottom:10px;text-align:center}
 <div class="gl"><h3>الأيام السبعة القادمة (اضغط على اليوم للتفاصيل)</h3><div id="days"></div></div>
 <div class="grid" id="det"></div>
 <div class="wn">بيانات الطقس من Open-Meteo</div>
-</div></main>
+</div></div><div id="f-din" hidden><div class="dh"><div class="dlogo" id="dlogo">نور</div><div class="seg" id="dtabs"><button data-t="dua">أدعية</button><button data-t="tsb">مسبحة</button><button data-t="qr">القرآن</button></div></div><div class="db" id="db"></div></div>
+</main>
+
+
+<section id="art" class="view"><div class="top"><button class="bk" id="aB">رجوع ›</button></div><div class="feed"><img id="aI" class="aimg" alt="" hidden referrerpolicy="no-referrer"><small id="aM" class="meta"></small><h1 id="aT"></h1><p id="aD"></p><button class="rd" id="aO">قراءة المقال كاملًا ↗</button></div></section>
 
 <section id="lock" class="view pv"><h2 id="lt"></h2><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><div class="err" id="lerr"></div><div class="pad" id="pad"></div><button class="link" id="lback">رجوع</button></section>
 
@@ -173,7 +212,7 @@ details p{font-size:13px;opacity:.85;padding-bottom:10px;text-align:center}
 <input class="fld" id="un" placeholder="اسم المستخدم (إنجليزي)" autocomplete="off" hidden>
 <input class="fld" id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="off">
 <input class="fld" id="pw" type="password" placeholder="كلمة السر (6 أحرف فأكثر)" autocomplete="off">
-<div class="err" id="aerr"></div><button class="go" id="ago">دخول</button><button class="link" id="asw">ليس لدي حساب</button><button class="link" id="aback">رجوع للطقس</button></section>
+<div class="err" id="aerr"></div><button class="go" id="ago">دخول</button><button class="link" id="asw">ليس لدي حساب</button><button class="link" id="aback">رجوع</button></section>
 
 <section id="list" class="view pv"><div class="hd"><div class="t"><h2>المحادثات</h2></div><button class="btn" id="gear">الإعدادات</button><button class="btn x" id="x1">خروج سريع</button></div>
 <div class="stories" id="stories"></div><div class="sbox"><input id="q" placeholder="ابحث عن شخص باسم المستخدم" autocomplete="off"></div><div class="err" id="lne" style="padding:0 18px"></div><div class="list" id="lst"></div></section>
@@ -186,7 +225,7 @@ details p{font-size:13px;opacity:.85;padding-bottom:10px;text-align:center}
 <form class="send" id="sf"><button type="button" class="att" id="att" aria-label="إرفاق">📎</button><input type="file" id="file" accept="image/*,video/*,audio/*" multiple hidden><button type="button" class="att" id="camb" aria-label="تصوير صورة">📷</button><button type="button" class="att" id="vidb" aria-label="تسجيل فيديو">🎥</button><button type="button" class="att" id="micb" aria-label="تسجيل صوت">🎤</button><input type="file" id="cam" accept="image/*" capture="environment" hidden><input type="file" id="camv" accept="video/*" capture="environment" hidden><button type="button" id="ecx" hidden>✕ إلغاء التعديل</button><div id="pbar" hidden><img id="pth" alt="" hidden><span id="ptx"></span><button type="button" id="pcl">🗑 حذف</button></div><div id="rbar" hidden><span id="rtx"></span><button type="button" id="rcl" aria-label="إلغاء الرد">✕</button></div><div id="recbar" hidden><span>🔴</span><b id="rt">0:00</b><span style="flex:1"></span><button type="button" id="rcx">🗑 إلغاء</button></div><input id="txt" placeholder="اكتب رسالة" autocomplete="off"><button type="submit" id="sb">إرسال</button></form></section>
 
 <section id="settings" class="view pv"><div class="hd"><button class="btn" id="sback">رجوع</button><div class="t"><h2>الإعدادات</h2></div><button class="btn x" id="x3">خروج سريع</button></div>
-<div class="set">
+<div class="set"><div><h3>الواجهة الخارجية</h3><div class="seg" id="faces"><button type="button" data-f="news">أخبار</button><button type="button" data-f="wx">طقس</button><button type="button" data-f="din">أدعية وقرآن</button></div></div>
  <div class="card"><h3>الرسائل المؤقتة</h3><p>الرسائل الجديدة التي ترسلها تختفي عند الطرفين بعد المدة المحددة.</p><div class="seg" id="ttl"></div></div>
  <div class="card"><h3>الرموز</h3><p>رمز التمويه يفتح قائمة محادثات فارغة ظاهريًا، لاستخدامه لو أُجبرت على فتح التطبيق.</p><div class="seg"><button id="cpin">تغيير الرمز</button><button id="dpin">رمز التمويه</button></div><div class="ok" id="sm"></div></div>
  <div class="card"><h3>المسح التلقائي</h3><p>مسح مفاتيح التشفير والرمز من الجهاز بعد 5 محاولات رمز خاطئة. تنبيه: بعد المسح لا تُفتح الرسائل القديمة.</p><div class="seg" id="wipe"></div></div>
@@ -222,6 +261,84 @@ let app,auth,db,me=null,K=null,unL=null,unC=null,unM=null,unP=null,hb=null,cur=n
 var stg;try{app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);stg=getStorage(app)}catch(e){}
 try{window.Capacitor?.Plugins?.PrivacyScreen?.enable()}catch(e){}
 
+/* ---------- الأخبار الحقيقية ---------- */
+const cats=['الكل','محلي','اقتصاد','رياضة','تقنية','صحة'];
+const G=q=>'https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=ar&gl=JO&ceid=JO:ar';
+const FEEDS={'الكل':['https://feeds.bbci.co.uk/arabic/rss.xml','بي بي سي عربي'],'محلي':[G('الأردن when:2d'),''],'اقتصاد':[G('اقتصاد when:2d'),''],'رياضة':[G('رياضة when:2d'),''],'تقنية':[G('تقنية when:2d'),''],'صحة':[G('صحة when:2d'),'']};
+const FALLBACK=[['اقتصاد','أسعار النفط تستقر قبل اجتماع المنتجين','تراجعت التقلبات في الأسواق مع ترقب القرارات المنتظرة.'],['تقنية','شركات الذكاء الاصطناعي تتسابق على الأجهزة المحمولة','موجة جديدة من الهواتف تعتمد على نماذج تعمل داخل الجهاز.'],['رياضة','الجولة الحاسمة في الدوري تنتهي بتعادل مثير','فريقان يتقاسمان النقاط ويؤجلان حسم اللقب.'],['صحة','دراسة: المشي اليومي يحسّن جودة النوم','باحثون يوصون بثلاثين دقيقة يوميًا.']].map(a=>({src:a[0],title:a[1],desc:a[2],date:'',img:'',link:''}));
+let cat='الكل',reqId=0;
+const plain=h=>{try{return(new DOMParser().parseFromString(h||'','text/html').body.textContent||'').replace(/\s+/g,' ').trim()}catch(e){return ''}};
+function parseXML(txt){
+  const x=new DOMParser().parseFromString(txt,'text/xml');
+  return [...x.querySelectorAll('item')].map(i=>{
+    const g=t=>{const e=i.getElementsByTagName(t)[0];return e?e.textContent:''};
+    const th=i.getElementsByTagName('media:thumbnail')[0],en=i.getElementsByTagName('enclosure')[0];
+    return{title:plain(g('title')),link:g('link').trim(),desc:plain(g('description')),date:g('pubDate'),src:plain(g('source')),
+      img:(th&&th.getAttribute('url'))||(en&&/image/.test(en.getAttribute('type')||'')&&en.getAttribute('url'))||''};
+  });
+}
+async function tfetch(url,ms=9000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error('http');return r}finally{clearTimeout(t)}}
+const nonEmpty=a=>{if(!a.length)throw new Error('empty');return a};
+async function getFeed(url){
+  try{return nonEmpty(parseXML(await(await tfetch(url)).text()))}catch(e){}
+  try{const j=await(await tfetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url))).json();
+    if(j.status==='ok')return nonEmpty(j.items.map(i=>({title:plain(i.title),link:i.link,desc:plain(i.description),date:i.pubDate,img:i.thumbnail||(i.enclosure&&i.enclosure.link)||'',src:''})))}catch(e){}
+  return nonEmpty(parseXML(await(await tfetch('https://api.allorigins.win/raw?url='+encodeURIComponent(url))).text()));
+}
+function norm(i){let t=i.title,s=i.src;const k=t.lastIndexOf(' - ');if(!s&&k>15){s=t.slice(k+3);t=t.slice(0,k)}return{...i,title:t,src:s||''}}
+function ago(d){const t=Date.parse(d);if(!t)return '';const m=Math.max(1,Math.round((Date.now()-t)/60000));if(m<60)return 'منذ '+m+' دقيقة';const h=Math.round(m/60);if(h<24)return 'منذ '+h+' ساعة';return 'منذ '+Math.round(h/24)+' يوم'}
+const imgOk=u=>/^https?:\/\//.test(u||'');
+function skel(){$('feed').innerHTML='<div class="skel"></div>'.repeat(6)}
+function render(items,note,keep){
+  const f=$('feed');f.innerHTML='';
+  if(note){const n=document.createElement('div');n.className='nnote';n.textContent=note;f.appendChild(n)}
+  items.forEach((a,i)=>{
+    const el=document.createElement('article');el.className='nart'+(i===0?' hero':'');
+    if(imgOk(a.img)){const im=document.createElement('img');im.loading='lazy';im.referrerPolicy='no-referrer';im.alt='';im.src=a.img;im.onerror=()=>im.remove();el.appendChild(im)}
+    const b=document.createElement('div');b.className='nb';
+    const sm=document.createElement('small');sm.textContent=[a.src,ago(a.date)].filter(Boolean).join(' · ');
+    const h=document.createElement('h3');h.textContent=a.title;b.append(sm,h);
+    if(a.desc){const p=document.createElement('p');p.textContent=a.desc;b.appendChild(p)}
+    el.appendChild(b);el.onclick=()=>openArt(a);f.appendChild(el);
+  });
+  if(!keep)f.scrollTop=0;
+}
+async function loadCat(force,silent){
+  const c=cat,id=++reqId;let cache=null;
+  try{cache=JSON.parse(ls.get('nc_'+c))}catch(e){}
+  const fresh=cache&&Date.now()-cache.t<600000;
+  if(cache&&!force)render(cache.items);else if(!silent)skel();
+  if(fresh&&!force)return;
+  try{
+    const [url,def]=FEEDS[c];
+    const items=(await getFeed(url)).map(norm).filter(a=>a.title).slice(0,30);
+    items.forEach(a=>{if(!a.src)a.src=def;if(url.includes('news.google.com'))a.desc=''});
+    if(!items.length)throw new Error('empty');
+    ls.set('nc_'+c,JSON.stringify({t:Date.now(),items}));
+    if(id===reqId){if(silent&&cache&&cache.items[0]&&cache.items[0].title===items[0].title)return;render(items,'',silent)}
+  }catch(e){
+    if(id!==reqId||silent)return;
+    if(cache)render(cache.items,'تعذّر التحديث، يُعرض آخر محتوى محفوظ');
+    else render(FALLBACK,'تعذّر الاتصال بمصادر الأخبار');
+  }
+}
+function renderTabs(){
+  $('tabs').innerHTML=cats.map(c=>`<button class="tab${c===cat?' on':''}" data-c="${c}">${c}</button>`).join('');
+  $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderTabs();loadCat(false)});
+}
+function startNews(){renderTabs();loadCat(false)}
+function openArt(a){
+  $('aT').textContent=a.title;$('aM').textContent=[a.src,ago(a.date)].filter(Boolean).join(' · ');
+  $('aD').textContent=a.desc||'';$('aD').hidden=!a.desc;
+  const im=$('aI');if(imgOk(a.img)){im.src=a.img;im.hidden=false}else im.hidden=true;
+  $('aO').hidden=!a.link;$('aO').onclick=()=>{try{window.open(a.link,'_blank','noopener')}catch(e){}};
+  show('art');
+}
+$('aB').onclick=()=>show('news');
+$('refresh').onclick=()=>loadCat(true);
+$('date').textContent=new Date().toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'});
+setInterval(()=>{if(!document.hidden&&$('news').classList.contains('on')&&!$('f-news').hidden)loadCat(true,true)},300000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('news').classList.contains('on')&&!$('f-news').hidden)loadCat(false,true)});
 /* ---------- الطقس ---------- */
 const CITIES=[{n:'عمّان',la:31.95,lo:35.93},{n:'الزرقاء',la:32.07,lo:36.09},{n:'إربد',la:32.56,lo:35.85},{n:'العقبة',la:29.53,lo:35.01}];
 let place=CITIES[0],wid=0;
@@ -246,7 +363,7 @@ const WD=['شمالية','شمالية شرقية','شرقية','جنوبية ش
 function paint(d){
   const c=d.current,h=d.hourly,dy=d.daily,[,tx]=wmo(c.weather_code,c.is_day);
   sky=c.weather_code>=51?'rain':!c.is_day?'night':c.weather_code>=3?'cloud':'day';
-  $('news').dataset.sky=sky;seed();
+  $('f-wx').dataset.sky=sky;seed();
   $('wic').innerHTML=icon(c.weather_code,c.is_day);$('wt').textContent=deg(c.temperature_2m);
   $('wd').textContent=tx+'، الإحساس '+deg(c.apparent_temperature);
   $('whl').textContent='العظمى '+deg(dy.temperature_2m_max[0])+'  الصغرى '+deg(dy.temperature_2m_min[0]);
@@ -281,7 +398,7 @@ function drawFx(t){
     if(p.y>cv.height)p.y=-20;if(p.x>cv.width+160)p.x=-160;if(p.x<-160)p.x=cv.width;
   }
 }
-const loop=t=>{if(!document.hidden&&$('news').classList.contains('on'))drawFx(t);requestAnimationFrame(loop)};
+const loop=t=>{if(!document.hidden&&$('news').classList.contains('on')&&!$('f-wx').hidden)drawFx(t);requestAnimationFrame(loop)};
 if(!calm)requestAnimationFrame(loop);
 
 function chips(){
@@ -312,14 +429,47 @@ $('geo').onclick=()=>{
   quiet(15000);
   navigator.geolocation.getCurrentPosition(g=>setPlace({n:'موقعي الحالي',la:+g.coords.latitude.toFixed(2),lo:+g.coords.longitude.toFixed(2)}),()=>{$('wnote').textContent='تعذّر تحديد الموقع، ابحث عن مدينتك'},{timeout:10000});
 };
-$('refresh').onclick=()=>loadWx();
-$('date').textContent=new Date().toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'});
-function drawNews(){loadWx()}
-let cat='';
+$('wref').onclick=()=>loadWx();
+$('wdate').textContent=new Date().toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'});
+function drawWx(){loadWx()}
+setInterval(()=>{if(!document.hidden&&$('news').classList.contains('on')&&!$('f-wx').hidden)loadWx()},600000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('news').classList.contains('on')&&!$('f-wx').hidden)loadWx()});
+/* ---------- الأدعية والقرآن ---------- */
+const DUA=[['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ','البقرة 201'],['رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ','آل عمران 8'],['رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي','طه 25-26'],['رَبِّ زِدْنِي عِلْمًا','طه 114'],['اللهم إني أسألك العفو والعافية في الدنيا والآخرة','دعاء مأثور'],['اللهم أعني على ذكرك وشكرك وحسن عبادتك','دعاء مأثور'],['يا مقلب القلوب ثبت قلبي على دينك','دعاء مأثور']];
+const ZK=['سبحان الله','الحمد لله','لا إله إلا الله','الله أكبر','أستغفر الله'];
+let dtab='dua',zi=0,zn=0,qid=0;
+const card=(tag,text,sub)=>{const e=document.createElement(tag);e.className='dc';e.textContent=text;if(sub){const s=document.createElement('small');s.textContent=sub;e.appendChild(s)}$('db').appendChild(e);return e};
+async function quran(n){
+  const id=++qid,key='qr_'+(n||0);let d=null;$('db').innerHTML='';card('div','جارٍ التحميل…');
+  try{d=JSON.parse(ls.get(key))}catch(e){}
+  if(!d)try{const r=await fetch('https://api.alquran.cloud/v1/surah'+(n?'/'+n+'/quran-uthmani':''));if(!r.ok)throw 0;d=(await r.json()).data;ls.set(key,JSON.stringify(d))}catch(e){}
+  if(id!==qid||dtab!=='qr')return;
+  $('db').innerHTML='';$('db').scrollTop=0;
+  if(!d){card('button','تعذّر التحميل، اضغط للمحاولة').onclick=()=>quran(n);return}
+  if(!n)d.forEach(x=>card('button',x.name,x.numberOfAyahs+' آية').onclick=()=>quran(x.number));
+  else{card('button','رجوع لفهرس السور').onclick=()=>quran();card('div',d.ayahs.map(a=>a.text+' ﴿'+a.numberInSurah.toLocaleString('ar-EG')+'﴾').join(' '),d.name)}
+}
+function drawDin(){
+  qid++;document.querySelectorAll('#dtabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===dtab));
+  $('db').innerHTML='';
+  if(dtab==='qr')return quran();
+  if(dtab==='dua')return DUA.forEach(x=>card('div',x[0],x[1]));
+  const z=card('button',ZK[zi],'اضغط لتغيير الذكر');z.onclick=()=>{zi=(zi+1)%ZK.length;zn=0;drawDin()};
+  const c=document.createElement('button');c.className='tsb';c.textContent=zn;c.onclick=()=>{c.textContent=++zn;navigator.vibrate&&navigator.vibrate(20)};$('db').appendChild(c);
+}
+document.querySelectorAll('#dtabs button').forEach(b=>b.onclick=()=>{dtab=b.dataset.t;drawDin()});
+/* ---------- اختيار الواجهة ---------- */
+const face=()=>ls.get('face')||'wx';
+function drawNews(){
+  const f=face();
+  $('f-news').hidden=f!=='news';$('f-wx').hidden=f!=='wx';$('f-din').hidden=f!=='din';
+  document.title=f==='wx'?'الطقس':f==='din'?'نور':'مرصد';
+  document.querySelectorAll('#faces button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+  if(f==='news'){cat='الكل';startNews()}else if(f==='wx')drawWx();else drawDin();
+}
+document.querySelectorAll('#faces button').forEach(b=>b.onclick=()=>{ls.set('face',b.dataset.f);drawNews()});
+let taps=0,tt;['logo','wlogo','dlogo'].forEach(i=>$(i).onclick=()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;openLock()}});
 drawNews();
-setInterval(()=>{if(!document.hidden&&$('news').classList.contains('on'))loadWx()},600000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('news').classList.contains('on'))loadWx()});
-let taps=0,tt;$('logo').onclick=()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;openLock()}};
 
 /* ---------- الرمز ---------- */
 let buf='',mode='enter',first='',target='pin',ret=null;
