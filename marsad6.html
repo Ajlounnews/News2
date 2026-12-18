@@ -207,7 +207,7 @@ details p{font-size:13px;opacity:.85;padding-bottom:10px;text-align:center}
 <div class="gl"><h3>الأيام السبعة القادمة (اضغط على اليوم للتفاصيل)</h3><div id="days"></div></div>
 <div class="grid" id="det"></div>
 <div class="wn">بيانات الطقس من Open-Meteo</div>
-</div></div><div id="f-din" hidden><div class="dh"><div class="dlogo" id="dlogo">نور</div><div class="seg" id="dtabs"><button data-t="dua">أدعية</button><button data-t="tsb">مسبحة</button><button data-t="qr">القرآن</button></div></div><div class="db" id="db"></div></div>
+</div></div><div id="f-din" hidden><div class="dh"><div class="dlogo" id="dlogo">تراتيل</div><div class="seg" id="dtabs"><button data-t="dua">أدعية</button><button data-t="tsb">مسبحة</button><button data-t="qr">القرآن</button></div></div><div class="db" id="db"></div></div>
 <div id="f-x" hidden><div class="xh"><span id="xlogo"></span></div><div class="xb" id="xb"></div></div></main>
 
 
@@ -530,7 +530,7 @@ const face=()=>ls.get('face')||'wx';
 function drawNews(){
   const f=face();
   $('f-news').hidden=f!=='news';$('f-wx').hidden=f!=='wx';$('f-din').hidden=f!=='din';$('f-x').hidden=!X[f];if(!X[f])clearInterval(xt);
-  document.title=XN[f]||(f==='wx'?'الطقس':f==='din'?'نور':'مرصد');$('xlogo').textContent=XN[f]||'';
+  document.title=XN[f]||(f==='wx'?'الطقس':f==='din'?'تراتيل':'مرصد');$('xlogo').textContent=XN[f]||'';
   document.querySelectorAll('#faces button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
   if(f==='news'){cat='الكل';startNews()}else if(f==='wx')drawWx();else if(f==='din')drawDin();else X[f]();
 }
