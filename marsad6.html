@@ -187,6 +187,13 @@ details p{font-size:13px;opacity:.85;padding-bottom:10px;text-align:center}
 #call.mini #wv{inset:0;height:100%;pointer-events:none}
 .av.ring.seen{--rc:#7d7a8c}.tk{margin-inline-start:2px;color:var(--cm)}.tk.sn{color:#3b9cff;font-weight:700}
 #svp{display:flex;gap:3px;direction:ltr}#svp i{flex:1;height:3px;border-radius:3px;background:#fff4}#svp i.d{background:#fff}#svp i.c{background:#3b9cff}#svb{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#f-x{height:100%;width:100%;display:flex;flex-direction:column;min-height:0;background:#11151c;color:#f1f3f7}#f-x[hidden]{display:none}
+.xh{padding:14px;text-align:center;border-bottom:1px solid #ffffff1a}#xlogo{font-size:22px;font-weight:700;display:inline-block;user-select:none;-webkit-user-select:none}
+#xb{flex:1;overflow-y:auto;padding:14px;width:100%;max-width:520px;margin-inline:auto}#faces{display:flex;flex-wrap:wrap;gap:6px}
+.xk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.xk button{height:64px;border-radius:50%;background:#2a3140;color:#fff;font-size:24px}.xk .o{background:#ff9f0a}.xk .f{background:#505a6e}.xk .z{grid-column:span 2;border-radius:40px}
+.xd{direction:ltr;text-align:right;font-size:64px;font-weight:300;padding:30px 8px 14px;overflow:hidden;white-space:nowrap}
+.xc{background:#1b212c;border-radius:16px;padding:12px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}.xc.on{background:#ff9f0a;color:#111;font-weight:700}
+.xi{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff2a;background:#1b212c;color:#fff;margin-bottom:10px}.xb2{padding:10px 20px;border-radius:99px;background:#ff9f0a;color:#111;font-weight:700;margin:4px}.xbig{font-size:54px;font-weight:200;text-align:center;direction:ltr;padding:16px}
 </style>
 </head>
 <body>
@@ -201,7 +208,7 @@ details p{font-size:13px;opacity:.85;padding-bottom:10px;text-align:center}
 <div class="grid" id="det"></div>
 <div class="wn">بيانات الطقس من Open-Meteo</div>
 </div></div><div id="f-din" hidden><div class="dh"><div class="dlogo" id="dlogo">نور</div><div class="seg" id="dtabs"><button data-t="dua">أدعية</button><button data-t="tsb">مسبحة</button><button data-t="qr">القرآن</button></div></div><div class="db" id="db"></div></div>
-</main>
+<div id="f-x" hidden><div class="xh"><span id="xlogo"></span></div><div class="xb" id="xb"></div></div></main>
 
 
 <section id="art" class="view"><div class="top"><button class="bk" id="aB">رجوع ›</button></div><div class="feed"><img id="aI" class="aimg" alt="" hidden referrerpolicy="no-referrer"><small id="aM" class="meta"></small><h1 id="aT"></h1><p id="aD"></p><button class="rd" id="aO">قراءة المقال كاملًا ↗</button></div></section>
@@ -225,7 +232,7 @@ details p{font-size:13px;opacity:.85;padding-bottom:10px;text-align:center}
 <form class="send" id="sf"><button type="button" class="att" id="att" aria-label="إرفاق">📎</button><input type="file" id="file" accept="image/*,video/*,audio/*" multiple hidden><button type="button" class="att" id="camb" aria-label="تصوير صورة">📷</button><button type="button" class="att" id="vidb" aria-label="تسجيل فيديو">🎥</button><button type="button" class="att" id="micb" aria-label="تسجيل صوت">🎤</button><input type="file" id="cam" accept="image/*" capture="environment" hidden><input type="file" id="camv" accept="video/*" capture="environment" hidden><button type="button" id="ecx" hidden>✕ إلغاء التعديل</button><div id="pbar" hidden><img id="pth" alt="" hidden><span id="ptx"></span><button type="button" id="pcl">🗑 حذف</button></div><div id="rbar" hidden><span id="rtx"></span><button type="button" id="rcl" aria-label="إلغاء الرد">✕</button></div><div id="recbar" hidden><span>🔴</span><b id="rt">0:00</b><span style="flex:1"></span><button type="button" id="rcx">🗑 إلغاء</button></div><input id="txt" placeholder="اكتب رسالة" autocomplete="off"><button type="submit" id="sb">إرسال</button></form></section>
 
 <section id="settings" class="view pv"><div class="hd"><button class="btn" id="sback">رجوع</button><div class="t"><h2>الإعدادات</h2></div><button class="btn x" id="x3">خروج سريع</button></div>
-<div class="set"><div><h3>الواجهة الخارجية</h3><div class="seg" id="faces"><button type="button" data-f="news">أخبار</button><button type="button" data-f="wx">طقس</button><button type="button" data-f="din">أدعية وقرآن</button></div></div>
+<div class="set"><div><h3>الواجهة الخارجية</h3><div class="seg" id="faces"><button type="button" data-f="news">أخبار</button><button type="button" data-f="wx">طقس</button><button type="button" data-f="din">أدعية وقرآن</button><button type="button" data-f="calc">الآلة الحاسبة</button><button type="button" data-f="notes">ملاحظات</button><button type="button" data-f="clock">الساعة</button><button type="button" data-f="prayer">مواقيت الصلاة</button><button type="button" data-f="cur">العملات</button><button type="button" data-f="conv">محوّل وحدات</button></div></div>
  <div class="card"><h3>الرسائل المؤقتة</h3><p>الرسائل الجديدة التي ترسلها تختفي عند الطرفين بعد المدة المحددة.</p><div class="seg" id="ttl"></div></div>
  <div class="card"><h3>الرموز</h3><p>رمز التمويه يفتح قائمة محادثات فارغة ظاهريًا، لاستخدامه لو أُجبرت على فتح التطبيق.</p><div class="seg"><button id="cpin">تغيير الرمز</button><button id="dpin">رمز التمويه</button></div><div class="ok" id="sm"></div></div>
  <div class="card"><h3>المسح التلقائي</h3><p>مسح مفاتيح التشفير والرمز من الجهاز بعد 5 محاولات رمز خاطئة. تنبيه: بعد المسح لا تُفتح الرسائل القديمة.</p><div class="seg" id="wipe"></div></div>
@@ -458,17 +465,77 @@ function drawDin(){
   const c=document.createElement('button');c.className='tsb';c.textContent=zn;c.onclick=()=>{c.textContent=++zn;navigator.vibrate&&navigator.vibrate(20)};$('db').appendChild(c);
 }
 document.querySelectorAll('#dtabs button').forEach(b=>b.onclick=()=>{dtab=b.dataset.t;drawDin()});
+/* ---------- واجهات إضافية ---------- */
+const X={},XN={calc:'الآلة الحاسبة',notes:'الملاحظات',clock:'الساعة',prayer:'مواقيت الصلاة',cur:'أسعار العملات',conv:'محوّل الوحدات'};let xt=0;
+const xb=()=>{clearInterval(xt);const b=$('xb');b.innerHTML='';return b};
+const xe=(p,h,c)=>{const e=document.createElement('div');e.className=c||'';e.innerHTML=h;p.appendChild(e);return e};
+X.calc=()=>{
+  const b=xb();let cur='0',acc=null,op=null,fresh=1;
+  const d=xe(b,'0','xd'),g=xe(b,'','xk'),calc=(a,o,v)=>o==='+'?a+v:o==='−'?a-v:o==='×'?a*v:o==='÷'?(v?a/v:NaN):v;
+  const show=()=>{d.textContent=cur.length>12&&!isNaN(+cur)?(+cur).toPrecision(9).replace(/\.?0+(e|$)/,'$1'):cur};
+  const eq=()=>{if(op!==null){cur=String(+calc(acc,op,+cur).toFixed(10));op=null;acc=null}fresh=1};
+  'C ± % ÷ 7 8 9 × 4 5 6 − 1 2 3 + 0 . ='.split(' ').forEach(k=>{
+    const e=document.createElement('button');e.textContent=k;e.className='÷×−+='.includes(k)?'o':'C±%'.includes(k)?'f':k==='0'?'z':'';
+    e.onclick=()=>{
+      if(/\d/.test(k)){cur=fresh||cur==='0'?k:cur+k;fresh=0}
+      else if(k==='.'){if(fresh){cur='0.';fresh=0}else if(!cur.includes('.'))cur+='.'}
+      else if(k==='C'){cur='0';acc=op=null;fresh=1}
+      else if(k==='±')cur=String(-cur);else if(k==='%')cur=String(+cur/100);
+      else if(k==='=')eq();else{if(op!==null&&!fresh)eq();acc=+cur;op=k;fresh=1}
+      show()};g.appendChild(e)});
+};
+X.notes=()=>{
+  const b=xb();let L=[];try{L=JSON.parse(ls.get('x_notes'))||[]}catch(e){}
+  const save=()=>ls.set('x_notes',JSON.stringify(L)),i=document.createElement('textarea');i.className='xi';i.rows=3;i.placeholder='اكتب ملاحظة…';b.appendChild(i);
+  const add=xe(b,'<button class="xb2">إضافة</button>'),list=xe(b,'');
+  const draw=()=>{list.innerHTML='';L.forEach((t,k)=>{const c=xe(list,'<span></span><button aria-label="حذف">🗑</button>','xc');c.firstChild.textContent=t;c.lastChild.onclick=()=>{L.splice(k,1);save();draw()}})};
+  add.firstChild.onclick=()=>{const v=i.value.trim();if(v){L.unshift(v);i.value='';save();draw()}};draw();
+};
+X.clock=()=>{
+  const b=xb(),big=xe(b,'','xbig'),zs=xe(b,''),sw=xe(b,'<div class="xbig" id="xsw">00:00.0</div><div style="text-align:center"><button class="xb2" id="xs1">ابدأ</button><button class="xb2" id="xs2">تصفير</button></div>');
+  const Z=[['عمّان','Asia/Amman'],['مكة','Asia/Riyadh'],['لندن','Europe/London'],['نيويورك','America/New_York'],['طوكيو','Asia/Tokyo']];
+  let t0=0,el=0,run=0;const f=ms=>{const s=ms/1000;return String(Math.floor(s/60)).padStart(2,'0')+':'+(s%60).toFixed(1).padStart(4,'0')};
+  const tick=()=>{const n=new Date();big.textContent=n.toLocaleTimeString('en-GB');zs.innerHTML='';Z.forEach(z=>xe(zs,'<span>'+z[0]+'</span><b>'+n.toLocaleTimeString('en-GB',{timeZone:z[1],hour:'2-digit',minute:'2-digit'})+'</b>','xc'));$('xsw').textContent=f(el+(run?Date.now()-t0:0))};
+  $('xs1').onclick=e=>{if(run){el+=Date.now()-t0;run=0;e.target.textContent='ابدأ'}else{t0=Date.now();run=1;e.target.textContent='إيقاف'}};
+  $('xs2').onclick=()=>{el=0;t0=Date.now()};tick();xt=setInterval(tick,100);
+};
+X.prayer=async()=>{
+  const b=xb(),ch=xe(b,'','chips'),out=xe(b,'');let city=ls.get('x_pc')||'Amman';
+  const C={Amman:'عمّان',Zarqa:'الزرقاء',Irbid:'إربد',Aqaba:'العقبة',Jerusalem:'القدس'},N={Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
+  const draw=d=>{out.innerHTML='';const n=new Date(),m=n.getHours()*60+n.getMinutes(),ks=Object.keys(N);let nx=ks.find(k=>{const[h,mi]=d[k].split(':');return +h*60+ +mi>m})||'Fajr';ks.forEach(k=>xe(out,'<span>'+N[k]+'</span><b>'+d[k].slice(0,5)+'</b>','xc'+(k===nx?' on':'')))};
+  const go=async c=>{city=c;ls.set('x_pc',c);ch.innerHTML='';Object.keys(C).forEach(k=>{const e=document.createElement('button');e.textContent=C[k];e.className=k===c?'on':'';e.onclick=()=>go(k);ch.appendChild(e)});
+    let d=null;try{d=JSON.parse(ls.get('x_p_'+c))}catch(e){}if(d)draw(d.t);
+    try{const r=await fetch('https://api.aladhan.com/v1/timingsByCity?method=23&country='+(c==='Jerusalem'?'Palestine':'Jordan')+'&city='+c);if(!r.ok)throw 0;const j=(await r.json()).data.timings;ls.set('x_p_'+c,JSON.stringify({t:j}));if(city===c)draw(j)}catch(e){if(!d)out.textContent='تعذّر التحميل، تأكد من الإنترنت'}};
+  go(city);
+};
+X.cur=async()=>{
+  const b=xb(),CS=['USD','JOD','EUR','GBP','SAR','AED','EGP','TRY','KWD'],a=document.createElement('input');a.className='xi';a.type='number';a.value=1;a.inputMode='decimal';b.appendChild(a);
+  const mk=v=>{const s=document.createElement('select');s.className='xi';CS.forEach(c=>s.add(new Option(c,c)));s.value=v;b.appendChild(s);return s},f=mk('USD'),t=mk('JOD'),o=xe(b,'','xbig'),n=xe(b,'','wn');let R=null;
+  try{R=JSON.parse(ls.get('x_rates'))}catch(e){}
+  const go=()=>{if(!R){o.textContent='…';return}o.textContent=(a.value*R.r[t.value]/R.r[f.value]).toLocaleString('en',{maximumFractionDigits:4})};
+  [a,f,t].forEach(e=>e.oninput=go);go();
+  try{const r=await fetch('https://open.er-api.com/v6/latest/USD');if(!r.ok)throw 0;R={r:(await r.json()).rates};ls.set('x_rates',JSON.stringify(R));go()}catch(e){n.textContent=R?'تعذّر التحديث، أسعار محفوظة':'تعذّر التحميل، تأكد من الإنترنت'}
+};
+X.conv=()=>{
+  const b=xb(),U={'الطول':{م:1,كم:1000,سم:.01,ميل:1609.34,قدم:.3048,بوصة:.0254},'الوزن':{كغ:1,غ:.001,طن:1000,رطل:.45359,أوقية:.02835},'الحجم':{لتر:1,مل:.001,'غالون':3.78541,كوب:.2366},'الحرارة':{'°م':1,'°ف':1,K:1}},
+  cs=document.createElement('select');cs.className='xi';Object.keys(U).forEach(k=>cs.add(new Option(k,k)));b.appendChild(cs);
+  const a=document.createElement('input');a.className='xi';a.type='number';a.value=1;a.inputMode='decimal';b.appendChild(a);
+  const f=document.createElement('select'),t=document.createElement('select');f.className=t.className='xi';b.append(f,t);const o=xe(b,'','xbig');
+  const fill=()=>{[f,t].forEach(s=>{s.innerHTML='';Object.keys(U[cs.value]).forEach(k=>s.add(new Option(k,k)))});t.selectedIndex=1;go()};
+  const go=()=>{const c=cs.value,v=+a.value;let r;if(c==='الحرارة'){const m=f.value==='°ف'?(v-32)*5/9:f.value==='K'?v-273.15:v;r=t.value==='°ف'?m*9/5+32:t.value==='K'?m+273.15:m}else r=v*U[c][f.value]/U[c][t.value];o.textContent=(+r.toFixed(6)).toLocaleString('en',{maximumFractionDigits:6})};
+  cs.onchange=fill;[a,f,t].forEach(e=>e.oninput=go);fill();
+};
 /* ---------- اختيار الواجهة ---------- */
 const face=()=>ls.get('face')||'wx';
 function drawNews(){
   const f=face();
-  $('f-news').hidden=f!=='news';$('f-wx').hidden=f!=='wx';$('f-din').hidden=f!=='din';
-  document.title=f==='wx'?'الطقس':f==='din'?'نور':'مرصد';
+  $('f-news').hidden=f!=='news';$('f-wx').hidden=f!=='wx';$('f-din').hidden=f!=='din';$('f-x').hidden=!X[f];if(!X[f])clearInterval(xt);
+  document.title=XN[f]||(f==='wx'?'الطقس':f==='din'?'نور':'مرصد');$('xlogo').textContent=XN[f]||'';
   document.querySelectorAll('#faces button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
-  if(f==='news'){cat='الكل';startNews()}else if(f==='wx')drawWx();else drawDin();
+  if(f==='news'){cat='الكل';startNews()}else if(f==='wx')drawWx();else if(f==='din')drawDin();else X[f]();
 }
 document.querySelectorAll('#faces button').forEach(b=>b.onclick=()=>{ls.set('face',b.dataset.f);drawNews()});
-let taps=0,tt;['logo','wlogo','dlogo'].forEach(i=>$(i).onclick=()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;openLock()}});
+let taps=0,tt;['logo','wlogo','dlogo','xlogo'].forEach(i=>$(i).onclick=()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;openLock()}});
 drawNews();
 
 /* ---------- الرمز ---------- */
