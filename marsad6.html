@@ -219,7 +219,7 @@ details p{font-size:13px;opacity:.85;padding-bottom:10px;text-align:center}
 <input class="fld" id="un" placeholder="اسم المستخدم (إنجليزي)" autocomplete="off" hidden>
 <input class="fld" id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="off">
 <input class="fld" id="pw" type="password" placeholder="كلمة السر (6 أحرف فأكثر)" autocomplete="off">
-<div class="err" id="aerr"></div><button class="go" id="ago">دخول</button><button class="link" id="asw">ليس لدي حساب</button><button class="link" id="aback">رجوع</button></section>
+<div class="err" id="aerr"></div><button class="go" id="ago">دخول</button><button class="link" id="fpw">نسيت كلمة السر؟</button><button class="link" id="asw">ليس لدي حساب</button><button class="link" id="aback">رجوع</button></section>
 
 <section id="list" class="view pv"><div class="hd"><div class="t"><h2>المحادثات</h2></div><button class="btn" id="gear">الإعدادات</button><button class="btn x" id="x1">خروج سريع</button></div>
 <div class="stories" id="stories"></div><div class="sbox"><input id="q" placeholder="ابحث عن شخص باسم المستخدم" autocomplete="off"></div><div class="err" id="lne" style="padding:0 18px"></div><div class="list" id="lst"></div></section>
@@ -249,7 +249,7 @@ details p{font-size:13px;opacity:.85;padding-bottom:10px;text-align:center}
 <div id="veil">مرصد</div>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut,deleteUser,EmailAuthProvider,reauthenticateWithCredential} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut,deleteUser,EmailAuthProvider,reauthenticateWithCredential} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import {getStorage,ref as sref,uploadBytes,getBlob,deleteObject} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js';
 import {getFirestore,doc,setDoc,updateDoc,arrayUnion,deleteField,getDoc,getDocs,addDoc,deleteDoc,collection,query,where,orderBy,limit,onSnapshot,writeBatch} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
@@ -570,12 +570,22 @@ $('lback').onclick=()=>ret?(ret=null,show('settings')):show('news');
 /* ---------- الدخول ---------- */
 let signup=false;
 function afterPin(){decoy?startList():(me?startList():(setAuthMode(false),show('auth')))}
-function setAuthMode(s){signup=s;$('un').hidden=!s;$('at').textContent=s?'إنشاء حساب':'تسجيل الدخول';$('ago').textContent=s?'إنشاء':'دخول';$('asw').textContent=s?'لدي حساب':'ليس لدي حساب';$('aerr').textContent=''}
+function setAuthMode(s){signup=s;$('un').hidden=!s;$('at').textContent=s?'إنشاء حساب':'تسجيل الدخول';$('ago').textContent=s?'إنشاء':'دخول';$('asw').textContent=s?'لدي حساب':'ليس لدي حساب';$('aerr').textContent='';$('aerr').className='err';$('fpw').hidden=s}
 $('asw').onclick=()=>setAuthMode(!signup);$('aback').onclick=()=>show('news');
 const AE={'auth/email-already-in-use':'هذا البريد مسجّل مسبقًا','auth/weak-password':'كلمة السر ضعيفة (6 أحرف على الأقل)','auth/invalid-email':'البريد غير صالح','auth/invalid-credential':'البريد أو كلمة السر غير صحيحة','auth/operation-not-allowed':'فعّل Email/Password من Authentication في Firebase','permission-denied':'لا توجد صلاحية: تأكد من نشر Rules في Firestore','failed-precondition':'أنشئ قاعدة Firestore أولًا','unavailable':'تعذّر الاتصال بـ Firebase','auth/network-request-failed':'لا يوجد اتصال بالإنترنت','auth/api-key-not-valid.-please-pass-a-valid-api-key.':'مفتاح Firebase غير صحيح'};
 let busy=false;
+$('fpw').onclick=async()=>{
+  const em=$('em').value.trim(),m=$('aerr');m.className='err';m.textContent='';
+  if(!em)return m.textContent='اكتب بريدك الإلكتروني أولًا ثم اضغط «نسيت كلمة السر»';
+  $('fpw').disabled=true;
+  try{
+    auth.languageCode='ar';await sendPasswordResetEmail(auth,em);
+    m.className='ok';m.textContent='إذا كان البريد مسجّلًا فسيصلك رابط لتغيير كلمة السر، وافحص البريد المزعج (Spam)';
+  }catch(e){m.textContent=AE[e.code]||('تعذّر الإرسال ('+(e.code||'خطأ')+')')}
+  $('fpw').disabled=false;
+};
 $('ago').onclick=async()=>{
-  $('aerr').textContent='';const em=$('em').value.trim(),pw=$('pw').value,un=$('un').value.trim();let created=null;
+  $('aerr').textContent='';$('aerr').className='err';const em=$('em').value.trim(),pw=$('pw').value,un=$('un').value.trim();let created=null;
   try{
     if(signup){
       if(!/^[A-Za-z0-9_]{3,20}$/.test(un))return $('aerr').textContent='اسم المستخدم: 3 إلى 20 حرفًا إنجليزيًا أو أرقام أو _';
